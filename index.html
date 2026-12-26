@@ -12,39 +12,57 @@
   />
   <style>
     :root {
-      --bg-gradient: radial-gradient(circle at 18% 20%, #10323c 0%, #0b1921 42%, #070e13 100%);
-      --surface: rgba(20, 38, 48, 0.72);
-      --surface-strong: rgba(16, 30, 38, 0.88);
-      --surface-soft: rgba(255, 255, 255, 0.05);
-      --border: rgba(148, 210, 218, 0.16);
-      --border-strong: rgba(120, 232, 224, 0.34);
-      --text: #eef6f7;
-      --text-muted: #9eb3ba;
-      --accent-gold: #f5d38c;
-      --accent-teal: #79e2d2;
-      --accent-green: #58d6a3;
-      --input-bg: rgba(11, 22, 29, 0.72);
-      --btn-copy-bg: linear-gradient(90deg, #f3d299 0%, #d8f1dc 48%, #8be8dc 100%);
-      --btn-copy-text: #102027;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      --bg: #0f1621;
+      --bg-glow-1: rgba(139, 92, 246, 0.12);
+      --bg-glow-2: rgba(45, 212, 191, 0.11);
+      --card: #161f2c;
+      --card-inner: #1b2535;
+      --card-input: #1f2937;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-soft: rgba(148, 163, 184, 0.12);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gold: #f5c96b;
+      --gold-border: rgba(245, 201, 107, 0.45);
+      --teal: #34d3b8;
+      --teal-deep: #15806d;
+      --purple: #9b87f5;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
+      --notice-bg: linear-gradient(90deg, rgba(66, 56, 30, 0.9), rgba(44, 41, 34, 0.92));
+      --btn-panduan-bg: linear-gradient(180deg, #27374f, #1d283a);
+      --btn-tools-bg: linear-gradient(90deg, #1b363d, #1f2e3b);
+      --btn-mini-copy: linear-gradient(90deg, #1d7066, #175c55);
+      --btn-main-copy: linear-gradient(90deg, #20c997 0%, #38d9a9 35%, #5ad9d6 70%, #63c6d6 100%);
+      --btn-reset-bg: rgba(71, 41, 51, 0.45);
+      --btn-reset-border: rgba(244, 114, 148, 0.35);
+      --btn-reset-text: #e2a4b4;
     }
 
     [data-theme="light"] {
-      --bg-gradient: radial-gradient(circle at 18% 20%, #e4f4f6 0%, #f1f6f8 50%, #e7eef2 100%);
-      --surface: rgba(255, 255, 255, 0.86);
-      --surface-strong: rgba(255, 255, 255, 0.96);
-      --surface-soft: rgba(16, 40, 52, 0.05);
-      --border: rgba(16, 40, 52, 0.14);
-      --border-strong: rgba(26, 152, 146, 0.4);
-      --text: #12242d;
-      --text-muted: #506670;
-      --accent-gold: #b87e14;
-      --accent-teal: #0f8e82;
-      --accent-green: #16996a;
-      --input-bg: #f6fafb;
-      --btn-copy-bg: linear-gradient(90deg, #f2c97d 0%, #a8e8d8 100%);
-      --btn-copy-text: #0f2027;
-      --shadow: 0 20px 50px rgba(16, 40, 52, 0.12);
+      --bg: #eef2f7;
+      --bg-glow-1: rgba(139, 92, 246, 0.1);
+      --bg-glow-2: rgba(20, 184, 166, 0.12);
+      --card: #ffffff;
+      --card-inner: #f7f9fc;
+      --card-input: #ffffff;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --text-muted: #5b6b82;
+      --gold: #b87c0d;
+      --gold-border: rgba(184, 124, 13, 0.35);
+      --teal: #0d9488;
+      --teal-deep: #0f766e;
+      --purple: #6d55e5;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --notice-bg: linear-gradient(90deg, #fff6de, #fef9ec);
+      --btn-panduan-bg: linear-gradient(180deg, #ffffff, #f1f5f9);
+      --btn-tools-bg: linear-gradient(90deg, #e6f8f5, #eef6ff);
+      --btn-mini-copy: linear-gradient(90deg, #0f766e, #0d9488);
+      --btn-main-copy: linear-gradient(90deg, #12b886 0%, #20c997 45%, #3bc9db 100%);
+      --btn-reset-bg: #fff1f3;
+      --btn-reset-border: rgba(225, 29, 72, 0.25);
+      --btn-reset-text: #be123c;
     }
 
     * {
@@ -56,228 +74,340 @@
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
-      background: var(--bg-gradient);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, var(--bg-glow-1), transparent 36%),
+        radial-gradient(circle at 88% 82%, var(--bg-glow-2), transparent 40%);
       color: var(--text);
-      padding: 20px 16px 40px;
+      padding: 20px 16px 46px;
       display: flex;
       justify-content: center;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
     }
 
-    .app-wrapper {
+    .app {
       width: 100%;
       max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Top Notice Bar */
-    .top-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      backdrop-filter: blur(14px);
-    }
-
-    .notice-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.2px;
-    }
-
-    /* Action Links */
-    .top-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin: 2px 0 8px;
-    }
-
-    .action-btn {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .action-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-      background: rgba(121, 226, 210, 0.1);
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 4px 2px;
-    }
-
-    .brand-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .brand-title {
-      font-size: clamp(22px, 3vw, 28px);
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--accent-gold);
-    }
-
-    .theme-toggle {
-      width: fit-content;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.2s ease;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--border-strong);
-    }
-
-    .clock-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .clock-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-svg {
-      width: 44px;
-      height: 24px;
-      stroke: var(--accent-teal);
-    }
-
-    .clock-badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 14px;
-      font-size: 18px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
-    }
-
-    .reset-reminder {
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-    }
-
-    /* Section Title */
-    .section-heading {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    /* Main Glass Card */
-    .main-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Inputs Grid */
+    /* Smooth Entrance Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    .delay-5 { animation-delay: 0.38s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Top Notice Bar with Subtle Shimmer */
+    .notice-bar {
+      position: relative;
+      overflow: hidden;
+      background: var(--notice-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      box-shadow: 0 4px 20px rgba(245, 201, 107, 0.08);
+    }
+
+    .notice-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: shimmer 5.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .notice-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Top Action Buttons */
+    .top-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .action-btn {
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .action-btn.panduan {
+      background: var(--btn-panduan-bg);
+    }
+
+    .action-btn.tools {
+      background: var(--btn-tools-bg);
+      border-color: rgba(52, 211, 184, 0.32);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: 0 8px 20px rgba(52, 211, 184, 0.14);
+    }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 2px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .brand h1 {
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    [data-theme="light"] .brand-badge {
+      color: #4f46e5;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Smooth Dark Mode Switch */
+    .theme-switch-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .theme-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .theme-pill:hover {
+      border-color: var(--teal);
+    }
+
+    .switch-track {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #334155;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f8fafc;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] .switch-track {
+      background: var(--teal);
+    }
+
+    [data-theme="light"] .switch-thumb {
+      transform: translateX(16px);
+    }
+
+    /* Clock */
+    .clock-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .clock-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #67e8f9;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.08);
+    }
+
+    [data-theme="light"] .clock-box {
+      color: var(--teal-deep);
+    }
+
+    .reset-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(245, 201, 107, 0.08);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    /* Main Card with Top Gradient Accent Bar */
+    .main-panel {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .main-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8b5cf6, #38bdf8, #2dd4bf, #f5c96b);
+      background-size: 200% 100%;
+      animation: gradientFlow 6s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Inputs */
     .inputs-grid {
       display: grid;
       grid-template-columns: 1.35fr 1.15fr 1.1fr 0.9fr;
       gap: 14px;
     }
 
-    .field-card {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
+    .sub-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .field-label {
+    .sub-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .sub-label {
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       color: var(--text);
-      line-height: 1.35;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
+      line-height: 1.35;
     }
 
-    .check-badge {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(88, 214, 163, 0.2);
-      color: var(--accent-green);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
+    .label-icon {
+      color: var(--text-muted);
+      font-size: 12px;
       flex-shrink: 0;
     }
 
     textarea,
     input[type="text"] {
       width: 100%;
-      background: var(--input-bg);
+      background: var(--card-input);
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
@@ -285,46 +415,45 @@
       font-size: 12.5px;
       padding: 10px 11px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
     }
 
     textarea {
-      min-height: 82px;
+      min-height: 78px;
       resize: vertical;
       line-height: 1.45;
     }
 
     textarea:focus,
     input[type="text"]:focus {
-      border-color: var(--accent-teal);
-      box-shadow: 0 0 0 3px rgba(121, 226, 210, 0.12);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(52, 211, 184, 0.16);
     }
 
-    /* Outputs Grid */
+    /* Outputs */
     .outputs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
-    .output-box {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
+    .output-text {
+      background: var(--card-input);
+      border: 1px solid var(--border-soft);
       border-radius: 8px;
       padding: 10px 11px;
       font-size: 12px;
+      line-height: 1.45;
       color: var(--text);
-      min-height: 40px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-height: 54px;
+      word-break: break-word;
     }
 
-    .copy-mini-btn {
+    .copy-mini {
       width: 100%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--btn-mini-copy);
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 184, 0.35);
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 11.5px;
@@ -334,64 +463,71 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
     }
 
-    .copy-mini-btn:hover {
-      border-color: var(--accent-teal);
-      background: rgba(121, 226, 210, 0.12);
+    .copy-mini:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
     }
 
-    /* Final Field */
-    .final-card {
-      background: linear-gradient(135deg, rgba(35, 62, 72, 0.85), rgba(22, 42, 50, 0.92));
-      border: 1px solid rgba(245, 211, 140, 0.45);
-      border-radius: 14px;
+    .copy-mini:active {
+      transform: scale(0.97);
+    }
+
+    /* Final Highlight Card */
+    .final-box {
+      background: linear-gradient(135deg, rgba(40, 44, 52, 0.7), rgba(24, 34, 46, 0.9));
+      border: 1px solid var(--gold-border);
+      border-radius: 13px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 0 28px rgba(121, 226, 210, 0.08);
+      animation: softGlow 4s ease-in-out infinite alternate;
     }
 
-    [data-theme="light"] .final-card {
-      background: linear-gradient(135deg, #fffdf7, #eefaf8);
-      border-color: rgba(184, 126, 20, 0.35);
+    [data-theme="light"] .final-box {
+      background: linear-gradient(135deg, #fffdf6, #f0fdfa);
     }
 
-    .final-label {
-      font-size: 12px;
+    @keyframes softGlow {
+      from { box-shadow: 0 0 12px rgba(245, 201, 107, 0.06); }
+      to { box-shadow: 0 0 26px rgba(52, 211, 184, 0.14); }
+    }
+
+    .final-title {
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--accent-gold);
+      letter-spacing: 0.45px;
+      color: var(--gold);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .final-output {
-      width: 100%;
-      background: rgba(25, 58, 72, 0.55);
-      border: 1px solid rgba(121, 226, 210, 0.45);
-      border-radius: 9px;
-      padding: 13px 14px;
+    .final-input {
+      background: rgba(15, 23, 35, 0.65);
+      border: 1px solid var(--gold-border);
+      color: #f8fafc;
       font-size: 14px;
       font-weight: 600;
-      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 9px;
     }
 
-    [data-theme="light"] .final-output {
+    [data-theme="light"] .final-input {
       background: #ffffff;
-      color: #10242c;
+      color: #0f172a;
     }
 
-    .copy-main-btn {
+    .copy-main {
       width: 100%;
-      background: var(--btn-copy-bg);
-      color: var(--btn-copy-text);
+      background: var(--btn-main-copy);
+      color: #082f2c;
       border: none;
-      border-radius: 10px;
-      padding: 13px 18px;
+      border-radius: 9px;
+      padding: 12px 16px;
       font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -400,40 +536,50 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      transition: transform 0.15s ease, filter 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
     }
 
-    .copy-main-btn:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
+    .copy-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(45, 212, 191, 0.28);
     }
 
-    .reset-row {
+    .copy-main:active {
+      transform: scale(0.985);
+    }
+
+    /* Reset Button */
+    .reset-wrap {
       display: flex;
       justify-content: center;
       margin-top: 2px;
     }
 
     .reset-btn {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
+      background: var(--btn-reset-bg);
+      border: 1px solid var(--btn-reset-border);
+      color: var(--btn-reset-text);
       padding: 9px 22px;
+      border-radius: 8px;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
 
     .reset-btn:hover {
-      border-color: #f08080;
-      color: #ff9c9c;
-      background: rgba(240, 128, 128, 0.1);
+      transform: translateY(-1px);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fecdd3;
+    }
+
+    [data-theme="light"] .reset-btn:hover {
+      color: #9f1239;
     }
 
     /* Toast */
@@ -441,68 +587,73 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #102830;
-      color: #eafffa;
-      border: 1px solid var(--accent-teal);
+      background: #12202f;
+      color: #e2faf5;
+      border: 1px solid var(--teal);
       border-radius: 10px;
       padding: 11px 16px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px) scale(0.96);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1000;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 12, 16, 0.72);
+      background: rgba(5, 10, 18, 0.72);
       backdrop-filter: blur(6px);
-      display: none;
+      display: flex;
       justify-content: center;
       align-items: center;
       padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
       z-index: 999;
     }
 
     .modal-backdrop.open {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .modal-box {
       width: 100%;
-      max-width: 480px;
-      background: #102129;
-      border: 1px solid var(--border-strong);
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      color: #eef6f7;
+      color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="light"] .modal-box {
-      background: #ffffff;
-      color: #12242d;
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
     }
 
     .modal-box h3 {
       font-size: 15px;
-      color: var(--accent-gold);
+      color: var(--gold);
     }
 
-    .modal-box ul,
-    .modal-box ol {
+    .modal-box ol,
+    .modal-box ul {
       padding-left: 18px;
       font-size: 13px;
       line-height: 1.65;
@@ -511,7 +662,7 @@
 
     .modal-close {
       align-self: flex-end;
-      background: var(--surface-soft);
+      background: var(--card-inner);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 7px 14px;
@@ -522,6 +673,16 @@
     }
 
     @media (max-width: 920px) {
+      .header {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .theme-switch-wrap {
+        justify-content: flex-start;
+      }
+      .clock-side {
+        align-items: flex-start;
+      }
       .inputs-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -534,136 +695,139 @@
       .inputs-grid {
         grid-template-columns: 1fr;
       }
-      .clock-col {
-        align-items: flex-start;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="app-wrapper">
-    <!-- Top Notice Bar -->
-    <div class="top-bar">
-      <div class="notice-pill">📌 Jangan Lupa CEK ALAMAT LENGKAP</div>
+  <div class="app">
+    <!-- Notice Bar -->
+    <div class="notice-bar reveal delay-1">
+      <div class="notice-text">📌 Jangan Lupa CEK ALAMAT LENGKAP</div>
     </div>
 
     <!-- Top Buttons -->
-    <div class="top-actions">
-      <button class="action-btn" onclick="openModal('panduanModal')">
+    <div class="top-actions reveal delay-2">
+      <button class="action-btn panduan" onclick="openModal('panduanModal')">
         📘 PANDUAN CARA MENGGUNAKAN AUTOMATION
       </button>
-      <button class="action-btn" onclick="openModal('toolsModal')">
+      <button class="action-btn tools" onclick="openModal('toolsModal')">
         🔗 LINK &amp; TOOLS PENGERJAAN SALES ADMIN
       </button>
     </div>
 
     <!-- Header -->
-    <header class="header">
-      <div class="brand-col">
-        <h1 class="brand-title">TOOLS FORMATTING KYB SA</h1>
-        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Dark Mode</span>
+    <header class="header reveal delay-3">
+      <div class="brand">
+        <h1>TOOLS FORMATTING KYB SA</h1>
+        <span class="brand-badge">⚡ AUTOMATION TOOL</span>
+      </div>
+
+      <div class="theme-switch-wrap">
+        <button class="theme-pill" onclick="toggleTheme()" aria-label="Ganti tema">
+          <span id="themeText">🌙 Dark Mode</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
         </button>
       </div>
 
-      <div class="clock-col">
-        <div class="clock-row">
-          <svg class="pulse-svg" viewBox="0 0 60 28" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="2,16 14,16 19,6 25,24 31,10 36,16 58,16"></polyline>
-          </svg>
-          <div class="clock-badge" id="liveClock">00:00:00</div>
-        </div>
-        <div class="reset-reminder">Jangan Lupa Reset Habis Format</div>
+      <div class="clock-side">
+        <div class="clock-box" id="clock">00:00:00</div>
+        <div class="reset-note">Jangan Lupa Reset Habis Format</div>
       </div>
     </header>
 
     <!-- Section Title -->
-    <div class="section-heading">
+    <div class="section-title reveal delay-4">
       <span>🛠️</span>
       <span>AUTOMATIC ADDRESS FORMATTER</span>
     </div>
 
-    <!-- Main Card -->
-    <main class="main-card">
+    <!-- Main Panel -->
+    <main class="main-panel reveal delay-5">
       <!-- Inputs -->
       <section class="inputs-grid">
-        <div class="field-card">
-          <label class="field-label" for="inputRaw">INPUT 1: MENTAHAN ALAMAT</label>
+        <div class="sub-card">
+          <label class="sub-label" for="inputRaw">
+            <span>INPUT 1: MENTAHAN ALAMAT</span>
+            <span class="label-icon">📝</span>
+          </label>
           <textarea
             id="inputRaw"
             placeholder="Contoh: Kode Pos 45281 - Tambi, Sliyeg, Kab. Indramayu, Jawa Barat"
           >Kode Pos 45281 - Tambi, Sliyeg, Kab. Indramayu, Jawa Barat</textarea>
         </div>
 
-        <div class="field-card">
-          <label class="field-label" for="inputFront">INPUT 2: DEPAN (MALL/RUKO/PERUMAHAN)</label>
+        <div class="sub-card">
+          <label class="sub-label" for="inputFront">
+            <span>INPUT 2: DEPAN (MALL/RUKO/PERUMAHAN)</span>
+            <span class="label-icon">✎</span>
+          </label>
           <input id="inputFront" type="text" placeholder="Contoh: Mall Grand Galaxy" />
         </div>
 
-        <div class="field-card">
-          <label class="field-label" for="inputStreet">INPUT 3: JALAN</label>
-          <input
-            id="inputStreet"
-            type="text"
-            placeholder="Contoh: Jl. Jatibarang Karangampel"
-            value="Jl. Jatibarang Karangampel"
-          />
+        <div class="sub-card">
+          <label class="sub-label" for="inputStreet">
+            <span>INPUT 3: JALAN</span>
+            <span class="label-icon">✎</span>
+          </label>
+          <input id="inputStreet" type="text" value="Jl. Jatibarang Karangampel" placeholder="Contoh: Jl. Sudirman" />
         </div>
 
-        <div class="field-card">
-          <label class="field-label" for="inputLandmark">INPUT 4: LANDMARK/PATOKAN</label>
-          <input id="inputLandmark" type="text" placeholder="Contoh: 10.12" value="10.12" />
+        <div class="sub-card">
+          <label class="sub-label" for="inputLandmark">
+            <span>INPUT 4: LANDMARK/PATOKAN</span>
+            <span class="label-icon">✎</span>
+          </label>
+          <input id="inputLandmark" type="text" value="10.12" placeholder="Contoh: 10.12" />
         </div>
       </section>
 
       <!-- Outputs -->
       <section class="outputs-grid">
-        <div class="field-card">
-          <div class="field-label">
+        <div class="sub-card">
+          <div class="sub-label">
             <span>OUTPUT 1: HASIL ALAMAT DASAR</span>
-            <span class="check-badge">✓</span>
+            <span class="label-icon">ⓘ</span>
           </div>
-          <div class="output-box" id="outBasic"></div>
-          <button class="copy-mini-btn" onclick="copyText('outBasic', 'Alamat Dasar')">
+          <div class="output-text" id="outBasic"></div>
+          <button class="copy-mini" onclick="copyField('outBasic', 'Alamat Dasar')">
             📋 Copy Alamat
           </button>
         </div>
 
-        <div class="field-card">
-          <div class="field-label">
+        <div class="sub-card">
+          <div class="sub-label">
             <span>OUTPUT 2: HASIL JALAN + ALAMAT</span>
-            <span class="check-badge">✓</span>
+            <span class="label-icon">ⓘ</span>
           </div>
-          <div class="output-box" id="outStreetAddr"></div>
-          <button class="copy-mini-btn" onclick="copyText('outStreetAddr', 'Jalan + Alamat')">
+          <div class="output-text" id="outStreetAddr"></div>
+          <button class="copy-mini" onclick="copyField('outStreetAddr', 'Jalan + Alamat')">
             📋 Copy Jalan + Alamat
           </button>
         </div>
 
-        <div class="field-card">
-          <div class="field-label">
+        <div class="sub-card">
+          <div class="sub-label">
             <span>OUTPUT 3: LANDMARK/PATOKAN</span>
-            <span class="check-badge">✓</span>
+            <span class="label-icon">ⓘ</span>
           </div>
-          <div class="output-box" id="outLandmark"></div>
-          <button class="copy-mini-btn" onclick="copyText('outLandmark', 'Hasil Gabungan')">
+          <div class="output-text" id="outLandmark"></div>
+          <button class="copy-mini" onclick="copyField('outLandmark', 'Hasil Gabungan')">
             📋 Copy Hasil Gabungan
           </button>
         </div>
       </section>
 
-      <!-- Final Field -->
-      <section class="final-card">
-        <div class="final-label">👑 FIELD UTAMA: HASIL FINAL ALAMAT LENGKAP</div>
-        <input class="final-output" id="outFinal" type="text" readonly />
-        <button class="copy-main-btn" onclick="copyText('outFinal', 'Alamat Lengkap')">
+      <!-- Final Box -->
+      <section class="final-box">
+        <div class="final-title">👑 FIELD UTAMA: HASIL FINAL ALAMAT LENGKAP</div>
+        <input class="final-input" id="outFinal" type="text" readonly />
+        <button class="copy-main" onclick="copyField('outFinal', 'Alamat Lengkap')">
           ⚡ COPY ALAMAT LENGKAP SEKARANG
         </button>
       </section>
 
-      <!-- Reset Button -->
-      <div class="reset-row">
+      <!-- Reset -->
+      <div class="reset-wrap">
         <button class="reset-btn" onclick="resetAll()">🗑️ RESET ALAMAT</button>
       </div>
     </main>
@@ -673,27 +837,26 @@
   <div class="toast" id="toast">Teks berhasil disalin!</div>
 
   <!-- Modal Panduan -->
-  <div class="modal-backdrop" id="panduanModal" onclick="closeModalOnBackdrop(event, 'panduanModal')">
+  <div class="modal-backdrop" id="panduanModal" onclick="backdropClose(event, 'panduanModal')">
     <div class="modal-box">
       <h3>📘 Panduan Menggunakan Automation</h3>
       <ol>
-        <li>Paste mentahan alamat ke <b>INPUT 1</b> (bisa disertai kode pos di awal atau akhir).</li>
-        <li>Isi <b>INPUT 2</b> jika lokasi berada di dalam Mall, Ruko, atau Perumahan.</li>
-        <li>Isi nama jalan di <b>INPUT 3</b> dan patokan/nomor unit di <b>INPUT 4</b>.</li>
-        <li>Periksa hasil pada <b>FIELD UTAMA</b>, lalu klik tombol <b>COPY ALAMAT LENGKAP SEKARANG</b>.</li>
-        <li>Klik <b>RESET ALAMAT</b> sebelum memproses data merchant berikutnya.</li>
+        <li>Paste mentahan alamat ke <b>INPUT 1</b> (kode pos akan otomatis dipindahkan ke akhir).</li>
+        <li>Isi <b>INPUT 2</b> jika berada di Mall, Ruko, atau Perumahan.</li>
+        <li>Isi nama jalan di <b>INPUT 3</b> dan patokan/nomor di <b>INPUT 4</b>.</li>
+        <li>Klik <b>COPY ALAMAT LENGKAP SEKARANG</b> untuk menyalin hasil final.</li>
+        <li>Klik <b>RESET ALAMAT</b> sebelum memproses data berikutnya.</li>
       </ol>
       <button class="modal-close" onclick="closeModal('panduanModal')">Tutup</button>
     </div>
   </div>
 
-  <!-- Modal Links -->
-  <div class="modal-backdrop" id="toolsModal" onclick="closeModalOnBackdrop(event, 'toolsModal')">
+  <!-- Modal Tools -->
+  <div class="modal-backdrop" id="toolsModal" onclick="backdropClose(event, 'toolsModal')">
     <div class="modal-box">
       <h3>🔗 Link &amp; Tools Sales Admin</h3>
       <ul>
-        <li>Edit daftar link internal tim kamu langsung di dalam file <code>index.html</code> pada bagian <code>#toolsModal</code>.</li>
-        <li>Contoh: Spreadsheet Tracking KYB, Google Maps, dan Portal Sales Admin.</li>
+        <li>Kamu bisa menambahkan link Spreadsheet Tracking KYB, Google Maps, atau Portal Admin langsung di bagian <code>#toolsModal</code> dalam file <code>index.html</code>.</li>
       </ul>
       <button class="modal-close" onclick="closeModal('toolsModal')">Tutup</button>
     </div>
@@ -713,69 +876,63 @@
     function updateClock() {
       const now = new Date();
       const pad = (n) => String(n).padStart(2, "0");
-      document.getElementById("liveClock").textContent =
+      document.getElementById("clock").textContent =
         `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
     }
     setInterval(updateClock, 1000);
     updateClock();
 
-    function parseRawAddress(raw) {
+    function parseAddress(raw) {
       let text = raw.replace(/\s+/g, " ").trim();
-      let postalCode = "";
+      let postal = "";
 
-      const postalMatch = text.match(/kode\s*pos\s*(\d{5})\s*[-:,]?\s*/i) || text.match(/\b(\d{5})\b/);
-      if (postalMatch) {
-        postalCode = postalMatch[1];
-        text = text.replace(postalMatch[0], "").trim();
+      const match = text.match(/kode\s*pos\s*(\d{5})\s*[-:,]?\s*/i) || text.match(/\b(\d{5})\b/);
+      if (match) {
+        postal = match[1];
+        text = text.replace(match[0], "").trim();
       }
 
       text = text.replace(/^[-,.\s]+|[-,.\s]+$/g, "");
-      const parts = text.split(",").map((p) => p.trim()).filter(Boolean);
+      const parts = text.split(",").map((s) => s.trim()).filter(Boolean);
 
       if (parts.length >= 2) {
-        if (!/^kel\.?/i.test(parts[0])) {
-          parts[0] = "Kel. " + parts[0];
-        }
-        if (!/^kec\.?/i.test(parts[1])) {
-          parts[1] = "Kec. " + parts[1];
-        }
+        if (!/^kel\.?/i.test(parts[0])) parts[0] = "Kel. " + parts[0];
+        if (!/^kec\.?/i.test(parts[1])) parts[1] = "Kec. " + parts[1];
       }
 
-      const basicAddress = parts.join(", ");
-      return { basicAddress, postalCode };
+      return { basic: parts.join(", "), postal };
     }
 
-    function formatAddresses() {
-      const { basicAddress, postalCode } = parseRawAddress(inputRaw.value);
+    function formatAll() {
+      const { basic, postal } = parseAddress(inputRaw.value);
       const front = inputFront.value.trim();
       const street = inputStreet.value.trim();
       const landmark = inputLandmark.value.trim();
 
-      const streetAndBasic = [front, street, basicAddress].filter(Boolean).join(", ");
-      const withPostal = postalCode
-        ? `${streetAndBasic} ${postalCode}`.trim()
-        : streetAndBasic;
-      const finalFull = landmark ? `${withPostal}. ${landmark}` : withPostal;
+      const basicWithPostal = [basic, postal].filter(Boolean).join(" ");
+      const streetPlusBasic = [front, street, basic].filter(Boolean).join(", ");
+      const fullWithPostal = [streetPlusBasic, postal].filter(Boolean).join(" ");
+      const finalFull = landmark && fullWithPostal ? `${fullWithPostal}. ${landmark}` : fullWithPostal;
 
-      outBasic.textContent = basicAddress || "-";
-      outStreetAddr.textContent = streetAndBasic || "-";
-      outLandmark.textContent = streetAndBasic || "-";
+      outBasic.textContent = basicWithPostal || "-";
+      outStreetAddr.textContent = streetPlusBasic || "-";
+      outLandmark.textContent = finalFull || "-";
       outFinal.value = finalFull;
     }
 
     [inputRaw, inputFront, inputStreet, inputLandmark].forEach((el) => {
-      el.addEventListener("input", formatAddresses);
+      el.addEventListener("input", formatAll);
     });
 
-    function copyText(elementId, label) {
-      const el = document.getElementById(elementId);
-      const value = el.tagName === "INPUT" ? el.value : el.textContent;
-      if (!value || value === "-") {
+    function copyField(id, label) {
+      const el = document.getElementById(id);
+      const text = el.tagName === "INPUT" ? el.value : el.textContent;
+      if (!text || text === "-") {
         showToast("Tidak ada teks untuk disalin");
         return;
       }
-      navigator.clipboard.writeText(value).then(() => {
-        showToast(`${label} berhasil disalin!`);
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`✅ ${label} berhasil disalin!`);
       });
     }
 
@@ -784,23 +941,22 @@
       inputFront.value = "";
       inputStreet.value = "";
       inputLandmark.value = "";
-      formatAddresses();
-      showToast("Semua kolom berhasil di-reset");
+      formatAll();
+      showToast("🗑️ Semua kolom telah di-reset");
     }
 
     function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     function toggleTheme() {
       const html = document.documentElement;
       const isDark = html.getAttribute("data-theme") === "dark";
       html.setAttribute("data-theme", isDark ? "light" : "dark");
-      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = isDark ? "Light Mode" : "Dark Mode";
+      document.getElementById("themeText").textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
     }
 
     function openModal(id) {
@@ -811,11 +967,11 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    function closeModalOnBackdrop(e, id) {
+    function backdropClose(e, id) {
       if (e.target.id === id) closeModal(id);
     }
 
-    formatAddresses();
+    formatAll();
   </script>
 </body>
 </html>
